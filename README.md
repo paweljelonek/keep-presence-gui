@@ -40,6 +40,8 @@ This project wraps that logic in a GTK3 system tray GUI for convenient daily use
 - libnotify (`gir1.2-notify-0.7`)
 - A tray backend — **XApp** (Cinnamon / Linux Mint) or **AppIndicator3** (GNOME, XFCE, etc.)
 - PyGObject — via system package (`python3-gi`) or pip (see Installation)
+- A C compiler and Python headers (e.g. `build-essential` + `python3-dev`) — required to build
+  `evdev`, a Linux dependency of `pynput` pulled in by `pip install -r requirements.txt`
 
 ## Installation
 
@@ -53,6 +55,7 @@ Uses `/usr/bin/python3` and inherits the system's pre-built GTK bindings via
 ```bash
 # 1. Install system dependencies (uncomment the line for your desktop)
 sudo apt install python3-gi gir1.2-gtk-3.0 gir1.2-notify-0.7 \
+    build-essential python3-dev \
     gir1.2-xapp-1.0                        # Cinnamon / Linux Mint
 #   gir1.2-ayatana-appindicator3-0.1       # GNOME / Ubuntu
 #   gir1.2-appindicator3-0.1               # XFCE
@@ -89,6 +92,7 @@ pkg-config --modversion glib-2.0   # check your GLib version
 
 ```bash
 sudo apt install libgirepository1.0-dev libcairo2-dev pkg-config \
+    build-essential python3-dev \
     gir1.2-gtk-3.0 gir1.2-notify-0.7 \
     gir1.2-xapp-1.0                        # Cinnamon / Linux Mint
 #   gir1.2-ayatana-appindicator3-0.1       # GNOME / Ubuntu
@@ -107,6 +111,7 @@ python main.py
 
 ```bash
 sudo apt install libgirepository-2.0-dev libcairo2-dev pkg-config \
+    build-essential python3-dev \
     gir1.2-gtk-3.0 gir1.2-notify-0.7 \
     gir1.2-xapp-1.0                        # Cinnamon / Linux Mint
 #   gir1.2-ayatana-appindicator3-0.1       # GNOME / Ubuntu
@@ -124,6 +129,17 @@ python main.py
 
 Make sure the panel has either the **Status Tray Plugin** (SNI / AppIndicator)
 or the **Notification Area** plugin (XEmbed) added and visible.
+
+### `pip install` fails to build `evdev` / `ModuleNotFoundError: No module named 'pynput'`
+
+`pynput` pulls in `evdev` as a Linux dependency, which compiles a C extension.
+If you see `fatal error: Python.h: No such file or directory`, install a compiler
+and Python headers, then reinstall:
+
+```bash
+sudo apt install build-essential python3-dev   # or pythonX.Y-dev for your version
+pip install -r requirements.txt
+```
 
 ## Usage
 
