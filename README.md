@@ -125,6 +125,36 @@ python main.py
 Make sure the panel has either the **Status Tray Plugin** (SNI / AppIndicator)
 or the **Notification Area** plugin (XEmbed) added and visible.
 
+### `python -m venv venv --system-site-packages` runs fine but `import gi` still fails
+
+This happens when the venv is built from a **pyenv** Python (check `home =` in
+`venv/pyvenv.cfg`) instead of `/usr/bin/python3`. `--system-site-packages` only exposes
+the site-packages of the Python the venv was created from. If that Python is pyenv's,
+it does not see `/usr/lib/python3/dist-packages`, where `apt`-installed `python3-gi`
+lives — so the venv is created successfully (exit code 0) but `gi` stays missing.
+Fix: either recreate the venv with `/usr/bin/python3` (Option A), or `pip install
+PyGObject` inside the pyenv venv (Option B) — see the system dependencies for your
+GLib version above, since PyGObject needs `libgirepository(-2.0)-dev` at build time.
+
+### Verifying "Launch on system startup" without rebooting
+
+Enabling **Launch on system startup** in the configuration dialog writes
+`~/.config/autostart/keep-presence-gui.desktop`. You don't need to reboot to check it
+was generated correctly:
+
+```bash
+# file exists and Exec points at a real, executable interpreter
+cat ~/.config/autostart/keep-presence-gui.desktop
+
+# validates against the freedesktop .desktop entry spec
+desktop-file-validate ~/.config/autostart/keep-presence-gui.desktop
+```
+
+Desktop environments that follow the XDG Autostart spec (Cinnamon, GNOME, XFCE, …) read
+every `*.desktop` file in that directory on login and launch it if
+`X-GNOME-Autostart-enabled` is not `false`. If the file passes `desktop-file-validate`
+and `Exec` resolves to an existing binary, it will run on the next login.
+
 ## Usage
 
 ```bash
