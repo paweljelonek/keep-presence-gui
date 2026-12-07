@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Keep Presence GUI
+GenericName=Presence Keeper
+Comment=Keep your computer awake by simulating mouse or keyboard activity
+Exec=keep-presence-gui
+Icon=keep-presence-gui
+Terminal=false
+Categories=Utility;GTK;
+Keywords=presence;awake;idle;mouse;keyboard;
+StartupNotify=true

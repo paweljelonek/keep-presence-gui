@@ -1,0 +1,10 @@
+keep-presence-gui (0.9.0) unstable; urgency=medium
+
+  * First public release (public preview).
+  * GTK3 system tray app that keeps the machine awake by simulating
+    mouse or keyboard activity when idle.
+  * Configurable mode (mouse / keyboard / both / scroll), idle interval
+    and mouse movement distance.
+  * Optional desktop notifications and system autostart.
+
+ -- Pawel Jelonek <dev@jazzcat.pl>  Mon, 07 Dec 2026 15:50:00 +0100
