@@ -202,7 +202,7 @@ class _AboutWindow(Gtk.Window):
         title_lbl.set_markup(f"<b><big>{about.NAME}</big></b>")
         grid.attach(title_lbl, 0, 0, 2, 1)
 
-        grid.attach(Gtk.Label(label=f"Version {about.VERSION}", xalign=0), 0, 1, 2, 1)
+        grid.attach(Gtk.Label(label=f"Version {about.VERSION} ({about.STAGE})", xalign=0), 0, 1, 2, 1)
 
         desc = Gtk.Label(label=about.DESCRIPTION, xalign=0, wrap=True, max_width_chars=52)
         desc.set_margin_top(6)
