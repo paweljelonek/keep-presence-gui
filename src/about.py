@@ -1,7 +1,10 @@
 """Program metadata (name, version, author, repo, license)."""
 
+from info import VERSION as _VERSION, STAGE as _STAGE
+
 NAME = "Keep Presence GUI"
-VERSION = "public preview"
+VERSION = _VERSION
+STAGE = _STAGE
 AUTHOR = "Paweł Jelonek"
 REPO_URL = "https://github.com/paweljelonek/keep-presence-gui"
 LICENSE = "MIT"
